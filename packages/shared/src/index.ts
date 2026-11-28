@@ -1,4 +1,4 @@
-export type KycStatus = "PENDING" | "APPROVED" | "REJECTED";
+export type KycStatus = "PENDING" | "PROCESSING" | "APPROVED" | "REJECTED" | "MANUAL_REVIEW";
 
 export type PixTransferStatus =
   | "CREATED"

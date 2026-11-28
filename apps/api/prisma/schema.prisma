@@ -91,16 +91,17 @@ model Customer {
 }
 
 model KycCase {
-  id          String    @id @default(cuid())
-  customerId  String    @unique
-  status      KycStatus @default(PENDING)
-  reason      String?
-  submittedAt DateTime  @default(now())
-  reviewedAt  DateTime?
-  customer    Customer  @relation(fields: [customerId], references: [id])
-  documents   KycDocument[]
-  checks      KycCheck[]
-  decisions   KycDecision[]
+  id             String        @id @default(cuid())
+  customerId     String        @unique
+  status         KycStatus     @default(PENDING)
+  submissionHash String
+  reason         String?
+  submittedAt    DateTime      @default(now())
+  reviewedAt     DateTime?
+  customer       Customer      @relation(fields: [customerId], references: [id])
+  documents      KycDocument[]
+  checks         KycCheck[]
+  decisions      KycDecision[]
 }
 
 model KycDocument {

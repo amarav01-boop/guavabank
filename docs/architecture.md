@@ -16,6 +16,7 @@ O sistema representa um banco digital fictício para desenvolvimento e testes. N
 - `KycDecision`: histórico imutável das decisões do caso.
 - O aprovador inicial será uma regra determinística de teste ou endpoint administrativo local.
 - Somente KYC aprovado pode abrir conta e enviar Pix.
+- Transições do `KycCase`: `PENDING → PROCESSING → APPROVED | REJECTED | MANUAL_REVIEW`; `MANUAL_REVIEW → APPROVED | REJECTED` por revisão; `PROCESSING → PENDING` quando o provider falha. `APPROVED` e `REJECTED` são finais.
 
 ### Conta-corrente e saldo
 
